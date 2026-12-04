@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="brand-mark">◉</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what a launch would be worth — and how to farm each one before it exists.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model-note">
+  <h2>How the radar prices a launch</h2>
+  <p><strong>Implied value = TVL × category multiple × growth factor × maturity factor.</strong>
+  The multiple prices one TVL dollar by business type (DEX 0.55, lending 0.50, chain 0.90, RWA 0.45, yield 0.35, staking pool 0.20…).
+  The growth factor is 1 + the 7-day TVL change, clamped to 0.55–1.65 so one wild week cannot swamp the board.
+  The maturity factor rises from 0.80 to 1.30 the longer a protocol has run tokenless.
+  Protocols that already record a token are never ranked here — they sit in the live set below as the comparison.
+  Wrapped, staked, bridged and versioned products are excluded for the same reason: their value already belongs to a trading token.</p>
+</section>
+
+<nav class="controls" aria-label="Board controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug…"></label>
+  <label>Category <select id="f-category"><option value="">All categories</option></select></label>
+  <label>Chain <select id="f-chain"><option value="">All chains</option></select></label>
+  <label>Min TVL <select id="f-tvl">
+    <option value="0">Any size</option><option value="50000000">$50M+</option>
+    <option value="250000000">$250M+</option><option value="1000000000">$1B+</option>
+  </select></label>
+  <label class="check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</nav>
+
+<main id="board-view">
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+      <th data-sort="tvl_usd" class="num">TVL</th><th data-sort="change_7d" class="num">7d change</th>
+      <th data-sort="age_days" class="num">Tokenless age</th><th data-sort="implied_value_usd" class="num">Implied value</th>
+      <th>Farm plan</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<section id="detail-view" hidden></section>
+
+<section class="live">
+  <h2>Already live — the comparison set</h2>
+  <p class="live-note">These protocols record a token that already trades. The radar never ranks them as future launches; their market-cap-to-TVL ratios are what the category multiples are sanity-checked against.</p>
+  <div id="live-list" class="live-list"></div>
+</section>
+
+<footer>
+  <p>Data: one sealed DefiLlama snapshot, read once by the radar program; this page renders offline from the generated data file. An implied value is this board's own model claim about a hypothetical launch — not a prediction that a token will be issued.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
